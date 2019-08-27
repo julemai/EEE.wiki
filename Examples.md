@@ -9,3 +9,7 @@ run 2_run_model.py -i example_ishigami-homma/parameter_sets_1_scaled_para3_M.dat
 
 run 3_derive_elementary_effects.py -i example_ishigami-homma/model_output.pkl -d example_ishigami-homma/parameters.dat -m example_ishigami-homma/parameter_sets_1_para3_M.dat -v example_ishigami-homma/parameter_sets_1_para3_v.dat -o example_ishigami-homma/eee_results.dat -k out1
 ```
+
+```bash
+./__run_eee.sh -s out1 example_ishigami-homma/
+```
