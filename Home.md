@@ -8,12 +8,11 @@ Environmental models tend to require increasing computational time and resources
 The step-by-step tutorial describes all the steps to apply the method of **Efficient Elementary Effects (EEE)** in order to identify the set of informative parameters of a model in a fully automated manner. Details can be found [here](https://github.com/julemai/EEE/wiki/Step-by-Step-Tutorial).
 
 ## Examples
-To be filled.
+Details can be found [here](https://github.com/julemai/EEE/wiki/Examples).
 
 ## Citation
 Cuntz, M., & Mai, J. et al. (2015).<br>
 Computationally inexpensive identification of noninformative model parameters by sequential screening.<br>
 *Water Resources Research*, 51, 6417–6441.<br>
 https://doi.org/10.1002/2015WR016907.
-
 
