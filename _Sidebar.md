@@ -9,3 +9,4 @@ Table of contents
 
 - [[Home]]
 - [[Step-by-Step Tutorial]]
+- [[Examples]]
