@@ -4,11 +4,11 @@ We provide some examples on the Efficient Elementary Effects and how they are us
 
 The examples and workflows explained in the following are:
 1. [Ishigami-Homma function](#ishigami-homma-function)
-   * [Traditional Elementary Effects method](#traditional-elementary-effects-method)
-   * [Efficient Elementary Effects method](#efficient-elementary-effects-method)
+   * [Traditional Elementary Effects method](#traditional-elementary-effects-method) (very detailed explanation)
+   * [Efficient Elementary Effects method](#efficient-elementary-effects-method) (very detailed explanation)
 2. [Oakley-O'Hagan function](#oakley-ohagan-function)
-   * [Traditional Elementary Effects method](#traditional-elementary-effects-method-1)
-   * [Efficient Elementary Effects method](#efficient-elementary-effects-method-1)
+   * [Traditional Elementary Effects method](#traditional-elementary-effects-method-1) (compressed explanation)
+   * [Efficient Elementary Effects method](#efficient-elementary-effects-method-1) (compressed explanation)
 
 ## Ishigami-Homma function
 
