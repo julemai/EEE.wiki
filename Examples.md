@@ -8,6 +8,8 @@ run 1_create_parameter_sets.py -t 10 -d example_ishigami-homma/parameters.dat -o
 run 2_run_model.py -i example_ishigami-homma/parameter_sets_1_scaled_para3_M.dat -s 8 -o example_ishigami-homma/model_output.pkl
 
 run 3_derive_elementary_effects.py -i example_ishigami-homma/model_output.pkl -d example_ishigami-homma/parameters.dat -m example_ishigami-homma/parameter_sets_1_para3_M.dat -v example_ishigami-homma/parameter_sets_1_para3_v.dat -o example_ishigami-homma/eee_results.dat -k out1
+
+run 4_derive_threshold.py -e example_ishigami-homma/eee_results.dat -m example_ishigami-homma/parameters.dat -p example_ishigami-homma/eee.pdf -c -1 -t
 ```
 
 ```bash
