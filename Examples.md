@@ -13,5 +13,12 @@ run 4_derive_threshold.py -e example_ishigami-homma/eee_results.dat -m example_i
 ```
 
 ```bash
-./__run_eee.sh -s out1 example_ishigami-homma/
+./__run_eee.sh -s out1 -x 2_run_model_ishigami-homma.py example_ishigami-homma/
+```
+
+
+## Oakley-O'Hagan function
+
+```bash
+./__run_eee.sh -s All -x 2_run_model_oakley-ohagan.py example_oakley-ohagan/ 
 ```
