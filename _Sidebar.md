@@ -9,5 +9,5 @@ For questions please contact <a href="mailto:juliane.mai@uwaterloo.ca">Julie</a>
 
 Table of contents
 - [[Home]]
-- [[Step-by-Step Tutorial]]
 - [[Examples]]
+- [[Setup your own model]]
