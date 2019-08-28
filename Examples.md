@@ -3,12 +3,12 @@ We provide some examples on the Efficient Elementary Effects and how they are us
 2. use the wrapper `__run_eee.sh` to basically loop over the modules of the traditional method and hence perform the _Efficient Elementary Effects method_ to distinguish informative parameters from the noninformative ones.
 
 The examples and workflows explained in the following are:
-1. [Ishigami-Homma function](#ishigami-homma-function)
-   * [Traditional Elementary Effects method](#traditional-elementary-effects-method)
+1. [Ishigami-Homma function](#ishigami-homma-function) (very detailed explanations)
+   * [Traditional Elementary Effects method](#traditional-elementary-effects-method) 
    * [Efficient Elementary Effects method](#efficient-elementary-effects-method)
-2. [Oakley-O'Hagan function](#oakley-ohagan-function)
-   * [Traditional Elementary Effects method](#traditional-elementary-effects-method-1)
-   * [Efficient Elementary Effects method](#efficient-elementary-effects-method-1)
+2. [Oakley-O'Hagan function](#oakley-ohagan-function) (compressed explanations)
+   * [Traditional Elementary Effects method](#traditional-elementary-effects-method-1) 
+   * [Efficient Elementary Effects method](#efficient-elementary-effects-method-1) 
 
 ## Ishigami-Homma function
 
@@ -29,7 +29,7 @@ The sampled (scaled) parameter sets are provided (option `-i`) to the script whi
 
 Last step is to derive the Elementary Effects for each parameter (and each model output in case there are multiple available in the dictionary stored in the Pickle file). The calling sequence for the modular script is:
 ```
-python codes/3_derive_elementary_effects.py -i examples/ishigami-homma/model_output.pkl -d examples/ishigami-homma/parameters.dat -m examples/ishigami-homma/parameter_sets_1_para3_M.dat -v examples/ishigami-homma/parameter_sets_1_para3_v.dat -o examples/ishigami-homma/eee_results.dat -k out1
+python codes/3_derive_elementary_effects.py -i examples/ishigami-homma/model_output.pkl -k out1 -d examples/ishigami-homma/parameters.dat -m examples/ishigami-homma/parameter_sets_1_para3_M.dat -v examples/ishigami-homma/parameter_sets_1_para3_v.dat -o examples/ishigami-homma/eee_results.dat
 ```
 This module will use the model outputs provided (option `-i`), the information about the parameters (option `-d`), the unscaled parameter sets (option `-m`), and the information which parameter got changed between consecutive parameter sets (option `-v`) to derive the Elementary Effects. The results are stored in an ASCII file specified (option -o). In case multiple model outputs are derived by the model and stored in the Pickle file, one can choose the desired model output as target for the analysis (option `-k`). Model outputs can either be scalar or one-dimensional. If one wants to determine the Elementary Effect regarding each model output, the option can be set to `-k All`. The output file (option `-o`) will then contain multiple columns for Elementary Effects.
 
@@ -52,7 +52,7 @@ So, the Efficient Elementary Effects<sup id="a1">[[3]](#references)</sup> are lo
 ```
 python codes/4_derive_threshold.py -e examples/ishigami-homma/eee_results.dat -m examples/ishigami-homma/parameters.dat -c -1 -p examples/ishigami-homma/eee.pdf -t
 ```
-This script uses the previously derived Elementary Effects estimates (option `-e`) and the parameter information (option `-d`) to fit a logistic function to derive the cutoff threshold (if option `-c -1`; else cutoff provided will be used). The cutoff will be only derived once after the first iteration. A threshold for each model output will be derived. Optionally, one can plot the results as a PDF (option `-p`) using LaTeX fonts (if `-t` is set; otherwise standard fonts are used). The option `-n` will suppress any plotting irrespective of the settings of options `-p` and `-t`. 
+This script uses the previously derived Elementary Effects estimates (option `-e`) and the parameter information (option `-d`) to fit a logistic function to derive the cutoff threshold (if option `-c -1`; else cutoff provided will be used). The cutoff will be only derived once after the first iteration. A threshold for each model output will be derived. Optionally, one can plot the results as a PDF (option `-p`) using LaTeX fonts (if `-t` is set; otherwise standard fonts are used). The option `-n` will suppress any plotting irrespective of the settings of options `-p` and `-t`. An example is shown in Figure 1.
 
 <figure>
     <p align="center">
@@ -102,13 +102,63 @@ It will also produce the final parameter information file `parameters.dat.final`
 
 ## Oakley-O'Hagan function
 ### Traditional Elementary Effects method
+The three modular scripts to use for the traditional method are explained in detail for the Ishigami-Homma function. Only minor changes need to be made to run the example for the Oakley-O'Hagan function<sup id="a1">[[4]](#references)</sup>. This benchmark function has 15 parameters that are all Gaussian distributed with N[0,1]. The settings for the parameters are stored in `examples/oakley-ohagan/parameters.dat`. The script that runs this model is `codes/2_run_model_oakley-ohagan.py`
+
+Sampling 100 trajectories:
+```
+python codes/1_create_parameter_sets.py -t 100 -d examples/oakley-ohagan/parameters.dat -o examples/oakley-ohagan/parameter_sets
+```
+
+Run model:
+```
+python codes/2_run_model_oakley-ohagan.py -i examples/oakley-ohagan/parameter_sets_1_scaled_para15_M.dat -o examples/oakley-ohagan/model_output.pkl
+```
+
+Derive Elementary Effects:
+```
+python codes/3_derive_elementary_effects.py -i examples/oakley-ohagan/model_output.pkl -k out1 -d examples/oakley-ohagan/parameters.dat -m examples/oakley-ohagan/parameter_sets_1_para15_M.dat -v examples/oakley-ohagan/parameter_sets_1_para15_v.dat -o examples/oakley-ohagan/eee_results.dat
+```
+
+Results stored in `examples/oakley-ohagan/eee_results.dat`:
+```
+# ii     para_name    elemeffect(ii),ii=1:15,jj=1:1      counter(ii),ii=1:15,jj=1:1 
+  0      x_{1}        2.27652936                         100
+  1      x_{2}        3.16814959                         100
+  2      x_{3}        2.00213529                         100
+  3      x_{4}        2.89000059                         100
+  4      x_{5}        1.29779320                         100
+  5      x_{6}        1.53076332                         100
+  6      x_{7}        1.45876640                         100
+  7      x_{8}        1.94229479                         100
+  8      x_{9}        3.14191055                         100
+  9      x_{10}       1.73458308                         100
+  10     x_{11}       2.61002674                         100
+  11     x_{12}       1.86470439                         100
+  12     x_{13}       3.48909637                         100
+  13     x_{14}       2.77272976                         100
+  14     x_{15}       2.56175439                         100
+```
 
 ### Efficient Elementary Effects method
-```bash
-./__run_eee.sh -s All -x 2_run_model_oakley-ohagan.py example_oakley-ohagan/ 
+The wrapper script to run the Efficient Elementary Effects `__run_eee.sh` is provided to ease the whole process of the sequential setup of new iterations. The calling sequence is:
 ```
+./__run_eee.sh -s All -x 2_run_model_oakley-ohagan.py examples/oakley-ohagan/ 
+```
+The results after the first iteration which is the iteration that determines the cutoff threshold are plotted and shown in Figure 2.
+
+<figure>
+    <p align="center">
+    <img src="https://github.com/julemai/EEE/wiki/images/examples/oakley-ohagan_eee_results.png" width="70%" height="70%" />
+    </p>
+    <font size="1">
+    <figcaption width="50%"> <b>Figure 2</b>: The Elementary Effects of the 15 parameters of the Oakley-O'Hagan function (circles) after the first iteration of the Efficient Elementary Effects. The logistic function (black line) was fitted and the cutoff threshold (grey dashed line) is derived. All parameters are identified to be influential. Hence no second iteration will be performed. The model output considered here is 'out1'.
+    </figcaption>
+    </font>
+</figure>
+
 
 ## References
 [1] Morris, M. D. (1991). Factorial sampling plans for preliminary computational experiments. Technometrics, 33(2), 161–174.<br>
 [2] Ishigami, T., & Homma, T. (1990). An importance quantification technique in uncertainty analysis for computer models. Uncertainty Modeling and Analysis.<br>
 [3] Cuntz, M., Mai, J., Zink, M., Thober, S., Kumar, R., Schäfer, D., et al. (2015). Computationally inexpensive identification of noninformative model parameters by sequential screening. Water Resources Research, 51(8), 6417–6441. http://doi.org/10.1002/2015WR016907
+[4] Oakley, J. E., & O'Hagan, A. (2004). Probabilistic sensitivity analysis of complex models: a Bayesian approach. J. R. Stat. Soc. Ser. B, (66), 751–769.
