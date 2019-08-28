@@ -1,4 +1,4 @@
-Let's assume you have a model ABC and you want to identify the subset of parameters that are influential from the parameters that are non informative. The following XXX steps are what you need to do to be able to run the wrapper `__run_eee.sh`. 
+Let's assume you have a model ABC and you want to identify the subset of parameters that are influential from the parameters that are non informative. The following four steps will be required to setup your own model and run the Efficient Elementary Effects using the wrapper `__run_eee.sh`. 
 
 **1. Create a new example folder**<br>
    ```bash
