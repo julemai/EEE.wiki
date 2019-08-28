@@ -5,7 +5,7 @@ We provide some examples where the Efficient Elementary Effects are used to iden
 ```python
 run 1_create_parameter_sets.py -t 10 -d example_ishigami-homma/parameters.dat -o example_ishigami-homma/parameter_sets
 
-run 2_run_model.py -i example_ishigami-homma/parameter_sets_1_scaled_para3_M.dat -s 8 -o example_ishigami-homma/model_output.pkl
+run 2_run_model_ishigami-homma.py -i example_ishigami-homma/parameter_sets_1_scaled_para3_M.dat -s 8 -o example_ishigami-homma/model_output.pkl
 
 run 3_derive_elementary_effects.py -i example_ishigami-homma/model_output.pkl -d example_ishigami-homma/parameters.dat -m example_ishigami-homma/parameter_sets_1_para3_M.dat -v example_ishigami-homma/parameter_sets_1_para3_v.dat -o example_ishigami-homma/eee_results.dat -k out1
 
