@@ -162,6 +162,8 @@ The results after the first iteration which is the iteration that determines the
 
 ## RAVEN model with HMETS setup
 
+Before you can use this example you need to replace the RAVEN executable `examples/raven-hmets/model/Raven.exe` by an executable that is compiled on your system. You can download executables from the [Raven webpage](http://raven.uwaterloo.ca/Downloads.html). Please test if they run on your system. If not, please download the source code from the webpage and compile it using `make`. Then put the executable in the folder `examples/raven-hmets/model/`. It needs to be named `Raven.exe`.
+
 ### Traditional Elementary Effects method
 The three modular scripts to use for the traditional method are explained in detail for the Ishigami-Homma function. Only minor changes need to be made such that your can run the analysis with the hydrologic modelling framework RAVEN<sup id="a1">[[5]](#references)</sup>. The configuration of RAVEN provided, is the emulation of the hydrologic model HMETS<sup id="a1">[[6]](#references)</sup>. This model has 21 parameters that are all uniformly distributed in different intervals. The details- including which parameter corresponds to which hydrologic process- are specified in `examples/raven-hmets/parameters.dat`. The model is setup over the Salmon River watershed located about 700km north of Vancouver the Rocky Mountains of British Columbia, Canada. The watershed has a drainage area of about 4230 km<sup>2</sup>. The elevation is 606 m above sea level at the streamflow gauge station of the Salmon River near Prince George (WSC gauge # 08KC001).
 
