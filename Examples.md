@@ -24,7 +24,7 @@ python codes/1_create_parameter_sets.py -t 100 -d examples/ishigami-homma/parame
 ``` 
 It will sample 100 trajectories (option `-t`) for the three parameters of the Ishigami-Homma function<sup id="a1">[[2]](#references)</sup>. The three parameters x<sub>1</sub>, x<sub>2</sub>, and x<sub>3</sub> are uniformly distributed in the interval [-Pi,Pi]. This is specified in the parameters info file (option `-d`). The sampled trajectories will contain `N+1=4` parameter sets each. Hence 400 parameter sets will be sampled. The parameter sets will be stored in files with a specified pattern (option `-o`). Three files are created: One containing unscaled parameter sets (either uniform between [0,1] or standard Gaussian distributed N[0,1]), the second containing scaled parameter sets that will be used to run the model (here: all parameters ~U[-Pi,Pi]), and one file indicating which parameter was changed between consecutive parameter sets within each trajectory. **The parameter information file (option `-d`) needs to be adjusted to run your own model.**
 
-Next, the model needs to be run. The calling sequence for the modular script is:
+Next, the model needs to be run. The model will be run in total `(3+1) × 100 = 400` times. The calling sequence for the modular script is:
 ```
 python codes/2_run_model_ishigami-homma.py -i examples/ishigami-homma/parameter_sets_1_scaled_para3_M.dat -o examples/ishigami-homma/model_output.pkl
 ```
@@ -112,7 +112,7 @@ Sampling 100 trajectories:
 python codes/1_create_parameter_sets.py -t 100 -d examples/oakley-ohagan/parameters.dat -o examples/oakley-ohagan/parameter_sets
 ```
 
-Run model:
+Run model (`(15+1) × 100 = 1600` model runs):
 ```
 python codes/2_run_model_oakley-ohagan.py -i examples/oakley-ohagan/parameter_sets_1_scaled_para15_M.dat -o examples/oakley-ohagan/model_output.pkl
 ```
@@ -124,6 +124,7 @@ python codes/3_derive_elementary_effects.py -i examples/oakley-ohagan/model_outp
 
 Results stored in `examples/oakley-ohagan/eee_results.dat`:
 ```
+# model output #1: out1
 # ii     para_name    elemeffect(ii),ii=1:15,jj=1:1      counter(ii),ii=1:15,jj=1:1 
   0      x_{1}        2.27652936                         100
   1      x_{2}        3.16814959                         100
@@ -161,10 +162,129 @@ The results after the first iteration which is the iteration that determines the
 
 ## RAVEN model with HMETS setup
 
+### Traditional Elementary Effects method
+The three modular scripts to use for the traditional method are explained in detail for the Ishigami-Homma function. Only minor changes need to be made such that your can run the analysis with the hydrologic modelling framework RAVEN<sup id="a1">[[5]](#references)</sup>. The configuration of RAVEN provided, is the emulation of the hydrologic model HMETS<sup id="a1">[[6]](#references)</sup>. This model has 21 parameters that are all uniformly distributed in different intervals. The details- including which parameter corresponds to which hydrologic process- are specified in `examples/raven-hmets/parameters.dat`. The model is setup over the Salmon River watershed located about 700km north of Vancouver the Rocky Mountains of British Columbia, Canada. The watershed has a drainage area of about 4230 km<sup>2</sup>. The elevation is 606 m above sea level at the streamflow gauge station of the Salmon River near Prince George (WSC gauge # 08KC001).
 
+The script that runs the RAVEN framework and gathers the model outputs Nash-Sutcliffe efficiency `nse`, streamflow `Q`, and infiltration `infiltration` is `codes/2_run_model_raven-hmets.py`
+
+Sampling 100 trajectories:
+```
+python codes/1_create_parameter_sets.py -t 100 -d examples/raven-hmets/parameters.dat -o examples/raven-hmets/parameter_sets
+```
+
+Run model (`(21+1) × 100 = 2200` model runs):
+```
+python codes/2_run_model_raven-hmets.py -i examples/raven-hmets/parameter_sets_1_scaled_para21_M.dat -o examples/raven-hmets/model_output.pkl
+```
+
+Derive Elementary Effects (for all three model outputs):
+```
+python codes/3_derive_elementary_effects.py -i examples/raven-hmets/model_output.pkl -k All -d examples/raven-hmets/parameters.dat -m examples/raven-hmets/parameter_sets_1_para21_M.dat -v examples/raven-hmets/parameter_sets_1_para21_v.dat -o examples/raven-hmets/eee_results.dat
+```
+
+Results stored in `examples/raven-hmets/eee_results.dat`:
+```
+# model output #1: Q
+# model output #2: nse
+# model output #3: infiltration
+# ii     para_name    elemeffect(ii),ii=1:21,jj=1:3         counter(ii),ii=1:21,jj=1:3
+  0   	 x_{01}        2.54554278  0.13297532  0.00000000   100 100 100
+  1   	 x_{02}        4.27775411  0.43124328  0.00000000   100 100 100
+  2   	 x_{03}        0.45490522  0.02007915  0.00000000   100 100 100
+  3   	 x_{04}        2.76840395  0.13228917  0.00000000   100 100 100
+  4   	 x_{05}       24.56462733  2.28217199  1.03493986   100 100 100
+  5   	 x_{06}        5.61057228  0.33327705  0.21359006   100 100 100
+  6   	 x_{07}       36.22319719  3.52295715  0.68957607   100 100 100
+  7   	 x_{08}        4.32480290  0.37956917  0.04512969   100 100 100
+  8   	 x_{09}        1.71513465  0.30849645  0.03531561   100 100 100
+  9   	 x_{10}        1.24891342  0.19245682  0.02841514   100 100 100
+  10   	 x_{11}        1.76195779  0.45844115  0.03242172   100 100 100
+  11   	 x_{12}        1.35358088  0.09446752  0.07424898   100 100 100
+  12   	 x_{13}        7.80307293  0.53965099  0.15902838   100 100 100
+  13   	 x_{14}        1.26910122  0.02752010  0.10690308   100 100 100
+  14   	 x_{15}       34.49337594  3.51326781  0.44500839   100 100 100
+  15   	 x_{16}       16.36373398  2.97578715  0.07537469   100 100 100
+  16   	 x_{17}        3.16906820  0.14483982  0.03745722   100 100 100
+  17   	 x_{18}       25.21024661  1.08926495  0.18938519   100 100 100
+  18   	 x_{19}       10.64999714  0.50688198  0.22960276   100 100 100
+  19   	 x_{20}       43.19056140  9.40029330  0.84881332   100 100 100
+  20   	 x_{21}        2.32017696  0.16474733  0.00756527   100 100 100
+```
+
+### Efficient Elementary Effects method
+The wrapper script to run the Efficient Elementary Effects `__run_eee.sh` is provided to ease the whole process of the sequential setup of new iterations. The calling sequence to run the analysis with all three model outputs Nash-Sutcliffe efficiency `nse`, streamflow `Q`, and infiltration `infiltration` in a multi-objective fashion is:
+```
+./__run_eee.sh -s All -x 2_run_model_raven-hmets.py examples/raven-hmets/ 
+```
+The results after the first iteration, which is the iteration that determines the cutoff threshold, are plotted and shown in Figure 3 (for NSE `nse`), Figure 4 (for streamflow `Q`), and Figure 5 (for infiltration).
+
+<figure>
+    <p align="center">
+    <img src="https://github.com/julemai/EEE/wiki/images/examples/raven-hmets_NSE_eee_results.png" width="70%" height="70%" />
+    </p>
+    <font size="1">
+    <figcaption width="50%"> <b>Figure 3</b>: The Elementary Effects of the 21 parameters (circles) of the RAVEN configuration of HMETS after the first iteration of the Efficient Elementary Effects. The logistic function (black line) was fitted and the cutoff threshold (grey dashed line) is derived. 6 parameters are identified to be informative regarding <b>Nash-Sutcliffe efficiency 'nse'</b> after the first iteration. 
+    </figcaption>
+    </font>
+</figure>
+
+<figure>
+    <p align="center">
+    <img src="https://github.com/julemai/EEE/wiki/images/examples/raven-hmets_Q_eee_results.png" width="70%" height="70%" />
+    </p>
+    <font size="1">
+    <figcaption width="50%"> <b>Figure 4</b>: The Elementary Effects of the 21 parameters (circles) of the RAVEN configuration of HMETS after the first iteration of the Efficient Elementary Effects. The logistic function (black line) was fitted and the cutoff threshold (grey dashed line) is derived. 7 parameters are identified to be informative regarding <b>Streamflow 'Q'</b> after the first iteration. 
+    </figcaption>
+    </font>
+</figure>
+
+<figure>
+    <p align="center">
+    <img src="https://github.com/julemai/EEE/wiki/images/examples/raven-hmets_Infiltration_eee_results.png" width="70%" height="70%" />
+    </p>
+    <font size="1">
+    <figcaption width="50%"> <b>Figure 5</b>: The Elementary Effects of the 21 parameters (circles) of the RAVEN configuration of HMETS after the first iteration of the Efficient Elementary Effects. The logistic function (black line) was fitted and the cutoff threshold (grey dashed line) is derived. 7 parameters are identified to be informative regarding <b>Infiltration</b> after the first iteration. 
+    </figcaption>
+    </font>
+</figure>
+
+After several iterations only two of the 21 parameters are identified to be not informative regarding any of the three model outputs.
+```
+Info about EEE analysis
+------------------------------------------------
+Number of informative parameters :: 19
+Number of model runs in total    :: 146
+Number of iterations             :: 6
+```
+
+The two non-informative parameters are x<sub>3</sub> and x<sub>4</sub>:
+* x<sub>3</sub>: Convolution (delayed runoff) parameter `GAMMA_SHAPE2` in RAVEN and `alpha2` in HMETS
+* x<sub>4</sub>: Convolution (delayed runoff) parameter `GAMMA_SCALE2` in RAVEN and `beta2` in HMETS
+
+Be aware that the results will differ in case the EEE analysis is performed only regarding one of the three model outputs. For example an analysis regarding streamflow `Q` only using:
+```
+./__run_eee.sh -s Q -x 2_run_model_raven-hmets.py examples/raven-hmets/ 
+```
+will result in:
+```
+Info about EEE analysis
+------------------------------------------------
+Number of informative parameters :: 15
+Number of model runs in total    :: 172
+Number of iterations             :: 4
+```
+which means that 15 of the 21 parameters are informative. The 6 non-informative parameters regarding streamflow are:
+* x<sub>3</sub>: Convolution (delayed runoff) parameter `GAMMA_SHAPE2` in RAVEN and `alpha2` in HMETS
+* x<sub>4</sub>: Convolution (delayed runoff) parameter `GAMMA_SCALE2` in RAVEN and `beta2` in HMETS
+* x<sub>9</sub>: Snow balance parameter `SNOW_SWI_MIN` in RAVEN and `fcmin` in HMETS
+* x<sub>10</sub>: Snow balance parameter `SNOW_SWI_MAX` in RAVEN and `fcmin_plus` in HMETS
+* x<sub>11</sub>: Snow balance parameter `SWI_REDUCT_COEFF` in RAVEN and `Ccum` in HMETS
+* x<sub>14</sub>: Snow balance parameter `REFREEZE_EXP` in RAVEN and `exp_fe` in HMETS
 
 ## References
-[1] Morris, M. D. (1991). Factorial sampling plans for preliminary computational experiments. Technometrics, 33(2), 161–174.<br>
-[2] Ishigami, T., & Homma, T. (1990). An importance quantification technique in uncertainty analysis for computer models. Uncertainty Modeling and Analysis.<br>
-[3] Cuntz, M., Mai, J., Zink, M., Thober, S., Kumar, R., Schäfer, D., et al. (2015). Computationally inexpensive identification of noninformative model parameters by sequential screening. Water Resources Research, 51(8), 6417–6441.<br>
-[4] Oakley, J. E., & O'Hagan, A. (2004). Probabilistic sensitivity analysis of complex models: a Bayesian approach. J. R. Stat. Soc. Ser. B, (66), 751–769.
+1. Morris, M. D. (1991). Factorial sampling plans for preliminary computational experiments. Technometrics, 33(2), 161–174.
+2. Ishigami, T., & Homma, T. (1990). An importance quantification technique in uncertainty analysis for computer models. Uncertainty Modeling and Analysis.
+3. Cuntz, M., Mai, J., Zink, M., Thober, S., Kumar, R., Schäfer, D., et al. (2015). Computationally inexpensive identification of noninformative model parameters by sequential screening. Water Resources Research, 51(8), 6417–6441.
+4. Oakley, J. E., & O'Hagan, A. (2004). Probabilistic sensitivity analysis of complex models: a Bayesian approach. J. R. Stat. Soc. Ser. B, (66), 751–769.
+5. Craig, J. R. (2019). Raven: User’s and Developer’s Manual v2.9.1 (pp. 1–182). University of Waterloo. 
+6. Martel, J.-L., Demeester, K., Brissette, F., Poulin, A., & Arsenault, R. (2017). HMETS—A Simple and Efficient Hydrology Model for Teaching Hydrological Modelling, Flow Forecasting and Climate Change Impacts. International Journal of Engineering Education, 33(4), 1307–1316.
