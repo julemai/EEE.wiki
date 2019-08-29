@@ -9,6 +9,9 @@ The examples and workflows explained in the following are:
 2. [Oakley-O'Hagan function](#oakley-ohagan-function) (compressed explanations)
    * [Traditional Elementary Effects method](#traditional-elementary-effects-method-1) 
    * [Efficient Elementary Effects method](#efficient-elementary-effects-method-1) 
+3. [RAVEN model with HMETS setup](#raven-model-with-hmets-setup) (a real model)
+   * [Traditional Elementary Effects method](#traditional-elementary-effects-method-2) 
+   * [Efficient Elementary Effects method](#efficient-elementary-effects-method-2) 
 
 ## Ishigami-Homma function
 
@@ -155,6 +158,9 @@ The results after the first iteration which is the iteration that determines the
     </figcaption>
     </font>
 </figure>
+
+## RAVEN model with HMETS setup
+
 
 
 ## References
