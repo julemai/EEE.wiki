@@ -26,18 +26,18 @@ Let's assume you have a model ABC and you want to identify the subset of paramet
    You will need to provide a script that runs your model. You might need to call external executables, Matlab, or similar. Or you might run your model in parallel for all provided parameter sets on a high-performance cluster. The script receives all scaled parameter sets and needs to return a Pickle file containing a dictionary of model outputs. Please see to the example scripts for further details. Only scalar and one-dimensional model outputs are supported at the moment.
 
 **4. Run the wrapper to perform the _Efficient Elementary Effects_**<br>
-   Run the _Efficient Elementary Effects_ for `All` model outputs stored in the Pickle file:
+   Run the _Efficient Elementary Effects_ for `All` model outputs stored in the Pickle file ...
    ```bash
    ./__run_eee.sh -s All -x 2_run_model_my-model-abc.py examples/my-model-abc/ 
    ```
-   or for a selected model output `out` stored in the Pickle file (`out` needs to be a key of the dictionary):
+   ... or for a selected model output `out` stored in the Pickle file (`out` needs to be a key of the dictionary):
    ```bash
    ./__run_eee.sh -s out -x 2_run_model_my-model-abc.py examples/my-model-abc/ 
    ```
 
 ## Setup another RAVEN example
 
-**1. New folder**<br>
+**1. Create a new folder**<br>
 Start with creating a new example by copying the folder `examples/raven-hmets/` and call it, for example, `examples/raven-my-configuration/`.
 
 **2. Replace RAVEN executable**<br>
@@ -53,11 +53,11 @@ You will also need to specify the parameters, their distribution type (uniform o
 The HMETS model tracked three model outputs, i.e. NSE, discharge, and infiltration volume. If you want to change that you will need to make adjustments in `codes/2_run_model_raven-my-configuration.py` (around line 219-254).
 
 **6. Run analysis**<br>
-  Run the _Efficient Elementary Effects_ for your RAVEN configuration using `All` model outputs stored in the Pickle    file:
+  Run the _Efficient Elementary Effects_ for your RAVEN configuration using `All` model outputs stored in the Pickle    file ...
    ```bash
    ./__run_eee.sh -s All -x 2_run_model_raven-my-configuration.py examples/raven-my-configuration/ 
    ```
-   or for a selected model output `Q` stored in the Pickle file (`Q` needs to be a key of the dictionary):
+   ... or for a selected model output `Q` stored in the Pickle file (`Q` needs to be a key of the dictionary):
    ```bash
    ./__run_eee.sh -s Q -x 2_run_model_raven-my-configuration.py examples/raven-my-configuration/ 
    ```
