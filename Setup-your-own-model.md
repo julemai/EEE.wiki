@@ -1,3 +1,7 @@
+There are descriptions on how to:
+1. [Setup a new model](#setup-a-new-model) starting from scratch, and 
+2. [Setup another RAVEN example](#setup-another-raven-example) starting from the RAVEN HMETS example.
+
 ## Setup a new model
 
 Let's assume you have a model ABC and you want to identify the subset of parameters that are influential from the parameters that are non informative. The following four steps will be required to setup your own model and run the Efficient Elementary Effects using the wrapper `__run_eee.sh`. 
