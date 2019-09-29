@@ -23,7 +23,7 @@ Let's assume you have a model ABC and you want to identify the subset of paramet
    Store this in an ASCII file `examples/my-model-abc/parameters.dat`
 
 **3. Provide script to run model**<br>
-   You will need to provide a script that runs your model. You might need to call external executables, Matlab, or similar. Or you might run your model in parallel for all provided parameter sets on a high-performance cluster. The script receives all scaled parameter sets and needs to return a Pickle file containing a dictionary of model outputs. Please see to the example scripts for further details. Only scalar and one-dimensional model outputs are supported at the moment.
+   You will need to provide a script that runs your model. You might need to call external executables, Matlab, or similar. Or you might run your model in parallel for all provided parameter sets on a high-performance cluster. The script receives all scaled parameter sets and needs to return a Pickle file containing a dictionary of model outputs. Please see to the example scripts for further details. Only scalar and one-dimensional model outputs are supported at the moment. _Note that this script needs to be located in the `codes/` subfolder._
 
 **4. Run the wrapper to perform the _Efficient Elementary Effects_**<br>
    Run the _Efficient Elementary Effects_ for `All` model outputs stored in the Pickle file ...
