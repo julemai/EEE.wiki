@@ -36,7 +36,7 @@ python codes/3_derive_elementary_effects.py -i examples/ishigami-homma/model_out
 ```
 This module will use the model outputs provided (option `-i`), the information about the parameters (option `-d`), the unscaled parameter sets (option `-m`), and the information which parameter got changed between consecutive parameter sets (option `-v`) to derive the Elementary Effects. The results are stored in an ASCII file specified (option -o). In case multiple model outputs are derived by the model and stored in the Pickle file, one can choose the desired model output as target for the analysis (option `-k`). Model outputs can either be scalar or one-dimensional. If one wants to determine the Elementary Effect regarding each model output, the option can be set to `-k All`. The output file (option `-o`) will then contain multiple columns for Elementary Effects.
 
-The method is not deterministic. Hence the results of the analysis will vary slightly. An example result is given below:
+The method is not deterministic. Hence the results of the analysis stored in `examples/ishigami-homma/eee_results.dat` will vary slightly. An example result is given below:
 ```ascii
 # model output #1: out1
 # ii     para_name    elemeffect(ii),ii=1:3,jj=1:1      counter(ii),ii=1:3,jj=1:1 
