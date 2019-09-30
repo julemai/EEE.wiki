@@ -40,9 +40,9 @@ The method is not deterministic. Hence the results of the analysis stored in `ex
 ```ascii
 # model output #1: out1
 # ii     para_name    elemeffect(ii),ii=1:3,jj=1:1      counter(ii),ii=1:3,jj=1:1 
-  0      x_1          84.26376370                       100
-  1      x_2          0.95585843                        100
-  2      x_3          7.11923478                        100
+  0      x_1          81.16198538   100
+  1      x_2          1.15163666    100
+  2      x_3          15.24403683   100
 ```
 The iterator `ii` indicates the number of parameters (here 3). The iterator `jj` indicates the number of model output variables analysed (here 1: 'out1'). The `counter` indicates how many trajectories have been used to derive the Elementary Effect estimate (here 100 for each parameter).
 
