@@ -67,7 +67,7 @@ This script uses the previously derived Elementary Effects estimates (option `-e
     </font>
 </figure>
 
-The script will write a file that contains the derived cutoff values (`cutoff_*.dat`; one file for each model output) and a new parameter information file (`parameters.dat.new`). The latter determines which parameters will be considered in the next iteration, i.e. only parameters that are still noninformative (last column is set to `1`). An example new parameter information file is given below:
+The script will write a file that contains the derived cutoff values (`cutoff_*.dat`; one file for each model output) and a new parameter information file (`parameters.dat.new`). The latter determines which parameters will be considered in the next iteration, i.e. only parameters that are still noninformative (last column is set to `1`). An example new parameter information file `parameters.dat.new` is given below:
 ```ascii
 # para   dist       lower     upper     default   informative(0)_or_noninformative(1)
 #                   mean      stddev                                                 
