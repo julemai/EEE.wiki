@@ -230,6 +230,9 @@ The results after the first iteration, which is the iteration that determines th
     </font>
 </figure>
 
+<div class="paragraph"><p><br>
+<br></p></div>
+
 <figure>
     <p align="center">
     <img src="https://github.com/julemai/EEE/wiki/images/examples/raven-hmets_Q_eee_results.png" width="70%" height="70%" />
@@ -239,6 +242,9 @@ The results after the first iteration, which is the iteration that determines th
     </figcaption>
     </font>
 </figure>
+
+<div class="paragraph"><p><br>
+<br></p></div>
 
 <figure>
     <p align="center">
